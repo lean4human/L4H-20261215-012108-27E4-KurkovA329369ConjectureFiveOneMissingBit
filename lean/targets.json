@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-012108-27E4-KurkovA329369ConjectureFiveOneMissingBit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ee7d72b6f71aa0004f61947ddf89484509012255b4645cc0065a75970c8b86f6",
+      "source": {
+        "revision": "222e1297be64bdb880b00d09d192d827d0d22cba",
+        "path": "README.md",
+        "sha256": "c6a31ef7293f59063d82d208506a074463bbb6da6bb1936c78811dfcb3a0444f",
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "Revision 239, FORMULA, line 33. The contribution begins on line 29.",
+        "prior_credit": "Mikhail Kurkov posed Conjecture 5 in the entry dated 23 January 2023. The formula on line 33 gives explicit coefficients in terms of Stirling numbers of the second kind."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the following identity hold for every triple of integers $n,m,p$ with $n>2$, $m\\ge 0$, and $0<p<n-1$?\n\n$$\n\\begin{aligned}\na\\bigl(2^m(2^n-2^p-1)\\bigr)\n &= \\sum_{i=1}^{n} i!\\,i^m\\,(-1)^{n-i}\\, C_{n,p}(i),\\\\\nC_{n,p}(i)\n &= (i-p+1)S(n,i)-S(n-p,i-p)\\\\\n &\\quad + \\sum_{j=0}^{p-2}\n       \\frac{(p-j-1)S(n-p,i-j)}{j!}\n       \\left(\\sum_{k=0}^{j}(i-k)^p\\binom{j}{k}(-1)^k\\right).\n\\end{aligned}\n$$",
+          "title": "One missing bit and Stirling numbers of the second kind (OEIS A329369, Conjecture 5)",
+          "value": "The conjecture gives an explicit factorial-power expansion for the permutation counts whose odd binary part has one missing interior bit."
+        },
+        "zh": {
+          "statement": "对所有满足 $n>2$、$m\\ge 0$、$0<p<n-1$ 的整数 $n,m,p$，下列恒等式是否成立？\n\n$$\n\\begin{aligned}\na\\bigl(2^m(2^n-2^p-1)\\bigr)\n &= \\sum_{i=1}^{n} i!\\,i^m\\,(-1)^{n-i}\\, C_{n,p}(i),\\\\\nC_{n,p}(i)\n &= (i-p+1)S(n,i)-S(n-p,i-p)\\\\\n &\\quad + \\sum_{j=0}^{p-2}\n       \\frac{(p-j-1)S(n-p,i-j)}{j!}\n       \\left(\\sum_{k=0}^{j}(i-k)^p\\binom{j}{k}(-1)^k\\right).\n\\end{aligned}\n$$",
+          "title": "缺一位的奇数掩码与第二类 Stirling 数（OEIS A329369 第 5 猜想）",
+          "value": "这个猜想用第二类 Stirling 数给出显式的阶乘与幂的展开，适用于奇数部分的二进制表示中恰缺一个内部位的置换计数。"
+        }
+      }
+    }
+  }
 }
