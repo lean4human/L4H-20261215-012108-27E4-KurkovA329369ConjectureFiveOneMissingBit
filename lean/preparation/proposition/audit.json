@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 3 时恰有 p = 1。n = 2、p = 0、p = n−1 各违反原式的严格界。m = 0 保留，权重 i^m 取 1。",
+      "clause": "integer-domain",
+      "conclusion": "每个允许三元组都进入同一个等式。m 可独立取任意自然数，p 的上界只依赖 n。",
+      "definitions": "n 是奇掩码的位宽，m 是附加的末尾零位数，p 从最低位起按零编号。",
+      "dependencies": "使用自然数次序和在非负范围中整数减法与自然数减法的一致性。",
+      "hypotheses": "n > 2 在自然数中给出 n ≥ 3，故 n−1 的自然数减法保留整数差。0 < p < n−1 等价于 1 ≤ p ≤ n−2。m 的自然数类型恰好编码 m ≥ 0。",
+      "nonvacuity": "(3,0,1) 和 (3,1,1) 均满足前提，对应 q = 5 和 q = 10。",
+      "quantifiers": "原式对 n、m、p 全称断言。原域中的每个整数三元组唯一对应一个满足 Lean 前提的自然数三元组，反向用标准嵌入得到原整数三元组。",
+      "scope_and_credit": "逐字证据位于 README 第 5 行、Target 第 29 行。原范围出自 Kurkov 的 Conjecture 5。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 0 时 q 就是奇掩码。p = 1 和 p = n−2 分别清除紧靠两端的内部位。题域内的 q 恒为正。",
+      "clause": "binary-index",
+      "conclusion": "所得 q 的最短宽度为 n+m。左端求 a(q) 后把自然数计数嵌入有理数，得到原等式左边的同一个数值。",
+      "definitions": "2^n−1 的低 n 位全是 1。减去 2^p 恰清除其中第 p 位，乘以 2^m 把得到的位串左移 m 位。奇数部分因此恰有一个内部零位。",
+      "dependencies": "自然数幂、位权展开、自然数到有理数的标准嵌入及 a 的有限置换定义。",
+      "hypotheses": "1 ≤ p ≤ n−2 保留最低位和最高位，确保 2^n > 2^p，且 2^n−2^p−1 ≥ 2^(n−1) > 0。Target 中两个自然数减法均保留其整数值。",
+      "nonvacuity": "(4,0,2) 给出二进制 1011，即 q = 11。(3,1,1) 给出二进制 1010，即 q = 10。",
+      "quantifiers": "对每个允许三元组，用同一个表达式构造数列的自然数下标 q。",
+      "scope_and_credit": "逐字证据位于 README 第 9 行、Target 第 30 行。该下标族由 Kurkov 在第 33 行指定。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "q = 0 返回 1。q = 1 在最短宽度对应两点置换，唯一合格者交换两点。增加前导零时计数继续相同。",
+      "clause": "excedance-count",
+      "conclusion": "Nat.card 计数的有限子类型与 OEIS 所定义的置换集合双射。补一个前导零时新首位不能超越，置换只能固定该位。删除该位并把其余位置和像同时减一得到逆映射。全零掩码由同一删除论证只剩恒等置换，故直接返回 1。",
+      "definitions": "正 q 的最短宽度 W = ⌊log₂ q⌋+1，取 M = W+1。零基位置 j 对应原文一基位置 s = j+1。令 r = M−s，则 q 的测试位 r−1 = W−1−j。条件 j < σ(j) 正是 σ(s) > s 在零基编号下的写法。",
+      "dependencies": "Nat.log2 和 Nat.testBit 的二进制解释、Fin 的零基编号、有限置换子类型的基数和保持次序的重编号。",
+      "hypotheses": "j < W 对应 1 ≤ r < M。最后位置 j = W 的右侧合取为假，左侧也为假，因为此位置已经最大。其他位置的位下标严格落在宽度内。",
+      "nonvacuity": "q = 5 在 W = 3 时有 3 个置换，补一个前导零使 W = 4 时仍有 3 个。",
+      "quantifiers": "q 为任意非负整数，定义对每个候选置换的所有位置检验充要条件。短宽和任何允许的更大宽度给出相同基数。",
+      "scope_and_credit": "逐字证据位于 README 第 25 行、Target 第 7 至 12 行。OEIS 第 5、7 行给出计数定义，第 16 行给出初值。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L5-L7 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S(0,0) = 1，S(u,0) = 0 当 u > 0，S(u,v) = 0 当 v > u 或 v < 0。公式中 n = 4、p = 2、i = 1 时确实调用 S(2,−1)。",
+      "clause": "stirling-convention",
+      "conclusion": "自然数递推给出题面的分块计数，并按归纳在 v > u 时为零。整数分支完整实现原文零扩张及有理数嵌入，供带 i−p 和 i−j 的系数调用。",
+      "definitions": "将新元素加到 u 个元素的划分中时，若它单独成为一块，原划分已有 v−1 块。若它进入已有块，原划分有 v 块且有 v 种放法。因此递推为 S(u+1,v) = v S(u,v) + S(u,v−1)，适用于 v ≥ 1。",
+      "dependencies": "分块计数按集合大小归纳，使用整数次序、非负整数的 toNat 和有理数嵌入。",
+      "hypotheses": "Target 第 16 至 21 行给空集和零块的初值及上述递推。第一下标 n−p 在题域内至少为 2。负第二下标在 toNat 转换之前单独判为零。",
+      "nonvacuity": "n = 3、p = 1 时，i = 2 的移位项 S(2,1) = 1。同一个定义也覆盖上述负下标实例。",
+      "quantifiers": "第一个下标取任意自然数，第二个下标取任意整数。对每个非负第二下标，转为自然数保留其值。",
+      "scope_and_credit": "逐字证据位于 README 第 27 行、Target 第 25 行，递推位于 Target 第 15 至 21 行。负下标约定是 Kurkov 第 33 行明示的组成部分。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i = 1 和 i = n 都纳入和，i = n 时符号指数为 0。m = 0 时每个 i^m 为 1。",
+      "clause": "outer-equality",
+      "conclusion": "Lean 用等号将同一个 a(q) 与同一项序列的总和相连。按乘法结合律，权重与展开括号的乘积逐项等于 README 的权重与 C 的乘积。",
+      "definitions": "Finset.Icc 1 n 是整数区间在自然数中的相同有限集合。三个相乘权重是 i!、i 的 m 次幂及交替因子。随后乘上完整的 C 系数。",
+      "dependencies": "有限闭区间求和、自然数阶乘、有理数幂及乘法结合律。",
+      "hypotheses": "因 i ≤ n，Lean 中 n−i 的自然数差准确给出指数。i 的有理数嵌入与自然指数幂兼容。等号两边的类型均为有理数。",
+      "nonvacuity": "在 (3,0,1) 处，C 的三个值依次为 1、5、2，外和正负项计算为 1−10+12 = 3，与 a(5) 相等。",
+      "quantifiers": "对任一允许三元组，外和对每个整数 i 从 1 到 n 各求一次。系数中的两个下标只在各自内和中绑定。",
+      "scope_and_credit": "逐字证据位于 README 第 10 行、Target 第 30 至 32 行。外和及等式是 Kurkov 第 33 行的原式。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i = p 时被减项为 S(n−p,0) = 0。i = p+1 时被减项为 S(n−p,1) = 1。",
+      "clause": "coefficient-leading-terms",
+      "conclusion": "这两项的符号、Stirling 下标和外层作用域均与原式相同。若 i < p，则被减项为零，第一项仍使用带符号的 i−p+1。",
+      "definitions": "第一项以有理数中的 i−p+1 乘 S(n,i)。第二项从中减去 S(n−p,i−p)，其第二下标在整数中作差。",
+      "dependencies": "需要有理数中的减法、整数第二下标以及负下标取零。括号结束位置保证外层权重作用于两个项和中间和。",
+      "hypotheses": "n−p ≥ 2，故第一下标的自然数减法精确。i 可小于 p，有理数减法与整数下标保留这种取值。",
+      "nonvacuity": "取 n = 5、p = 3、i = 1，第一项系数为 −1，被减项 S(2,−2) 为 0，能核对带符号的差。",
+      "quantifiers": "每个外层 i 都使用给定 n、p 来计算这两个项，并加上同一个 i 的中间和。",
+      "scope_and_credit": "逐字证据位于 README 第 12 行、Target 第 33 至 34 行。C 是题面为 Kurkov 原式括号引入的记号。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 2 只含 j = 0，分母为 0! = 1。p ≥ 2 时 j = p−2 被纳入，p−j−1 恰为 1。",
+      "clause": "middle-sum",
+      "conclusion": "Lean 的乘除分组给出原式的分式乘以内和。j 允许大于 i，此时负第二下标使对应因子为零。",
+      "definitions": "每个 j 的因子是有理数中的 p−j−1 乘以 S(n−p,i−j)，除以 j! 后乘最内层和。i−j 在整数中计算。",
+      "dependencies": "Finset.range、自然数阶乘、整数第二下标与非零分母的有理除法。",
+      "hypotheses": "p ≥ 1 保证 range 的长度 p−1 精确。当 p = 1 时原上限为 −1，range 0 同样为空。任何 j 的阶乘均为正，所以除法的分母非零。",
+      "nonvacuity": "取 n = 6、p = 4、i = 3、j = 2，Stirling 因子为 S(2,1) = 1，内和值为 50，经除以 2! 得这一项为 25。",
+      "quantifiers": "每个固定 n、p、i 的修正项对自然数 j 满足 j < p−1 求和，与整数 j 从 0 到 p−2 的原范围一致。",
+      "scope_and_credit": "逐字证据位于 README 第 13 至 14 行、Target 第 34 至 38 行。空和约定在 README 第 27 行明确，来自 Kurkov 的求和范围。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L33",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j = 0 时，只有 k = 0，内和等于 i^p。k = j 时，末项是 (i−j)^p(−1)^j。",
+      "clause": "inner-binomial-sum",
+      "conclusion": "每个 k 的乘积逐项对应原式的交替二项项。括号使整个内和乘在同一 j 的系数分式之后。",
+      "definitions": "Finset.range (j+1) 包含 j，j.choose k 是以 j 为上标、k 为下标的二项式系数。对嵌入有理数后的 i 与 k 作差，再取 p 次幂并乘以组合数和符号。",
+      "dependencies": "有限半开区间、自然数二项式系数的有理数嵌入、有理数减法与自然指数幂。",
+      "hypotheses": "k ≤ j 保证两端的组合数都为 1。定义在有理数中保留 i−k 的符号，p 保持原来的自然数指数。",
+      "nonvacuity": "取 n = 6、p = 4、i = 3、j = 2，三项为 81、−32、1，内和为 50，体现二项权重和交替号。",
+      "quantifiers": "给定 n、p 与外层 i、j，最内和覆盖恰好 0 ≤ k ≤ j。内层绑定 k，外层的 j 在这一和式内作为固定参数。",
+      "scope_and_credit": "逐字证据位于 README 第 15 行、Target 第 39 至 40 行。内和的幂、组合数和符号依次来自 Kurkov 的第 33 行。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L33",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6a60c8151760c07c535203e61c765b87bbb47791b4389cbd18cdd91546581511",
+  "repository": "lean4human/L4H-20261215-012108-27E4-KurkovA329369ConjectureFiveOneMissingBit",
+  "reviewer_operation": "site-review--efTEKaxxyJSrs2lBH05bvU0AJHg6FAQIfi8Hevc-2w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-012108-27E4-KurkovA329369ConjectureFiveOneMissingBit 对应管理对象 6b2096042b3d673d088927e4。登记的已发布修订和评审坐标均为 1，源码修订为 222e1297be64bdb880b00d09d192d827d0d22cba。HTTP 200 的 review-envelope.json 正文等于 review-context.json，状态为 awaiting_review。登记的英文标题、陈述、出处和定义逐字出现于 README。登记、修正实施请求和原实施 Target 的 Lean 文本与冻结 Target.lean 逐字节相等，包含末尾换行。重算冻结 Target 的 SHA-256 等于评审坐标中的 targetDigest。修正实施请求的 SHA-256 等于随附校验值 9a1c0896613d18e383304b213bf30d4452b030351c783cd106d38cd3212aa961。登记中的双语数学内容与该请求相同，登记另有主题标签。修正请求在第三条参考的英中 locator 中用自然语言写出第 16 行的零项初值。\n\n本地 A329369.seq 的 SHA-256 为 26cad1e93272ba6d7feade17fffb07fb1e5eea305d50ba45ab1a46d09582a887，首行标出第 239 版，登记的三条固定链接都指向 oeisdata 提交 e04da2424e051c6a20f500f80ae1c3d04e4b181f。第 33 行除去 OEIS 字段前缀后与实施件 original-question.json 的 quote 逐字相等。第 5、7、16 行分别给出位到位置的换算、严格超越条件和零项初值。第 33 行同时给出三个自由变量的范围、外和三个权重因子、系数两项及双重和，以及负第二下标取零的约定。冻结题面仅用 C 命名圆括号内的系数，Lean 将其展开，并用自然数下标和有理数右端保留这些条件。共对六组允许的三元组独立枚举有限置换并进行有理数求值，两侧逐一相等，其中包括 m = 0、p = 1、p = n−2 与 j! = 2 的情形。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L5-L7 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L16 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L29-L33\n\n第 29 行的贡献署名和第 33 行末尾的 End 界定 2023 年 1 月 23 日的出处。第 71 行另记 Kurkov 于 2019 年提交数列。第 8、13、16、27 行记载 Ehrenborg 与 Steingrimsson 对超越集和已有递推、公式的工作。第 32 行的第 4 猜想覆盖该索引族并使用 A358612 的系数。第 36 至 40 行给出可代入同一索引族的 2024 年表达式，含第一类和第二类 Stirling 数。第 33 行所问的是这里登记的第二类 Stirling 数显式系数恒等式，固定原条目把它列为 Kurkov 的第 5 猜想。归功与征引按这一原文定位，实施件是题面和 Lean 命题。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L8-L16 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L27-L40 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L71\n\n以指定 remark3Item2 回执目录的 request.json、response.json、after.json 和 disclosure.json 核对实际接受的格式。提交返回 HTTP 200，响应的 x-request-id 与披露 id 相同，管理状态由请求修订 1 到修订 2 的 submitted，披露的 outcome 为 accepted。对请求去掉 agentDisclosure，按键排序并以紧凑 UTF-8 JSON 序列化，重算 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与回执 requestDigest 相等。本件复用该请求的字段和类型、双语纯文字 reading、逐字引文和 Lean 片段、supported 及 matches 枚举值，逐条审计以 clause 键对应 proposal 条目的 id。",
+  "source_digest": "c6a31ef7293f59063d82d208506a074463bbb6da6bb1936c78811dfcb3a0444f",
+  "target_id": "proposition"
+}

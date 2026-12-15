@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ee7d72b6f71aa0004f61947ddf89484509012255b4645cc0065a75970c8b86f6",
-      "source": {
-        "revision": "222e1297be64bdb880b00d09d192d827d0d22cba",
-        "path": "README.md",
-        "sha256": "c6a31ef7293f59063d82d208506a074463bbb6da6bb1936c78811dfcb3a0444f",
-        "authors": [
-          "Mikhail Kurkov"
-        ],
-        "locator": "Revision 239, FORMULA, line 33. The contribution begins on line 29.",
-        "prior_credit": "Mikhail Kurkov posed Conjecture 5 in the entry dated 23 January 2023. The formula on line 33 gives explicit coefficients in terms of Stirling numbers of the second kind."
-      },
       "reading": {
         "en": {
           "statement": "Does the following identity hold for every triple of integers $n,m,p$ with $n>2$, $m\\ge 0$, and $0<p<n-1$?\n\n$$\n\\begin{aligned}\na\\bigl(2^m(2^n-2^p-1)\\bigr)\n &= \\sum_{i=1}^{n} i!\\,i^m\\,(-1)^{n-i}\\, C_{n,p}(i),\\\\\nC_{n,p}(i)\n &= (i-p+1)S(n,i)-S(n-p,i-p)\\\\\n &\\quad + \\sum_{j=0}^{p-2}\n       \\frac{(p-j-1)S(n-p,i-j)}{j!}\n       \\left(\\sum_{k=0}^{j}(i-k)^p\\binom{j}{k}(-1)^k\\right).\n\\end{aligned}\n$$",
@@ -35,7 +23,43 @@
           "title": "缺一位的奇数掩码与第二类 Stirling 数（OEIS A329369 第 5 猜想）",
           "value": "这个猜想用第二类 Stirling 数给出显式的阶乘与幂的展开，适用于奇数部分的二进制表示中恰缺一个内部位的置换计数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "最小 n 为 3，此时 p 只能取 1。m 可为 0，p 可取 1 或 n−2。p = 1 时中间和为空。外层 i 从 1 到 n，最内层 k 包含 0 和 j。负第二下标、零项和前导零分别按题面约定处理。",
+        "correspondence": {
+          "conclusion": "对每个允许的三元组，按位构造的自然数索引处的严格超越集计数，等于带阶乘、幂和交替符号的有限和。计数嵌入有理数后，与原式中按有理数理解的商在同一数域内比较。",
+          "correspondence": "README 第 5 至 16 行列出原域和完整等式，第 25、27 行给出定义与运算约定。Target 第 6 至 25 行实现两个定义，第 29 至 40 行实现全称等式。外和用 Icc，中间和与内和用 range，负第二下标在转成自然数前判定。https://github.com/lean4human/L4H-20261215-012108-27E4-KurkovA329369ConjectureFiveOneMissingBit/blob/222e1297be64bdb880b00d09d192d827d0d22cba/README.md#L5-L27 https://github.com/lean4human/L4H-20261215-012108-27E4-KurkovA329369ConjectureFiveOneMissingBit/blob/222e1297be64bdb880b00d09d192d827d0d22cba/lean/targets/proposition/Target.lean#L6-L40",
+          "definitions": "原条目第 5、7 行按二进制位指定严格超越位置集，第 16 行给出零项初值，第 33 行规定第二类 Stirling 数的负第二下标取零。冻结题面把两层内和写进辅助系数 C，Lean 将系数展开。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L5-L7 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L16 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L33",
+          "hypotheses": "原文变量是整数，其中 n > 2、m ≥ 0、0 < p < n−1。三者都是非负整数，故自然数全称量化与 Lean 中的三个蕴含前提覆盖原域。求和下标由各层有限集合约束。",
+          "reviewer": "site-review--efTEKaxxyJSrs2lBH05bvU0AJHg6FAQIfi8Hevc-2w",
+          "scope": "审查覆盖冻结修订 1 的题面、登记、来源署名、等式及其定义。第 32 行是使用另一数列的第 4 猜想，第 36 至 40 行是 2024 年给出的另一公式及推导。本题登记为第 33 行的开放问题，题文忠实性是本次裁决的对象。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L29-L40",
+          "source_statement": "Mikhail Kurkov 在 OEIS A329369 第 239 版 FORMULA 第 33 行提出第 5 猜想。第 29 行注明该组公式由他在 2023 年 1 月 23 日贡献。原式把下标为二的幂乘以缺一个内部位的奇数掩码的置换计数，写成含第二类 Stirling 数的有限和。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L29-L33"
+        },
+        "dependencies": "Target 使用 Mathlib 的有限置换、Nat.card、Nat.log2、Nat.testBit、有理数及有限和，并在目标文件中给出第二类 Stirling 数的递推和负下标扩张。对应性依赖前导零的置换双射、第二类 Stirling 数的分块递推和有限求和端点的解释。",
+        "domains": "n、m、p 取全部满足原约束的整数。索引、置换数、阶乘和组合数用自然数，Stirling 数的第二下标允许为整数，等式和系数运算在有理数中解释。",
+        "evidence": {
+          "audit_sha256": "954196e4fa1b12593e4a7a9cf5956f4490d0400f60ec12e469a41f479f1f9580",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6a60c8151760c07c535203e61c765b87bbb47791b4389cbd18cdd91546581511"
+        },
+        "nonvacuity": "三元组 (3,0,1) 对应 q = 5，置换计数和右端均为 3。三元组 (4,0,2) 对应 q = 11，中间和只有 j = 0，两侧也均为 3。",
+        "preparer": "site-publication-222e1297be64bdb880b00d09d192d827d0d22cba",
+        "reviewer": "site-review--efTEKaxxyJSrs2lBH05bvU0AJHg6FAQIfi8Hevc-2w",
+        "source_sha256": "c6a31ef7293f59063d82d208506a074463bbb6da6bb1936c78811dfcb3a0444f",
+        "target_digest": "ee7d72b6f71aa0004f61947ddf89484509012255b4645cc0065a75970c8b86f6"
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "Revision 239, FORMULA, line 33. The contribution begins on line 29.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov posed Conjecture 5 in the entry dated 23 January 2023. The formula on line 33 gives explicit coefficients in terms of Stirling numbers of the second kind.",
+        "revision": "222e1297be64bdb880b00d09d192d827d0d22cba",
+        "sha256": "c6a31ef7293f59063d82d208506a074463bbb6da6bb1936c78811dfcb3a0444f"
+      },
+      "state": "ready",
+      "target_digest": "ee7d72b6f71aa0004f61947ddf89484509012255b4645cc0065a75970c8b86f6"
     }
   }
 }
