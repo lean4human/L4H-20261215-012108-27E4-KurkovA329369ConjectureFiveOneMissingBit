@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every triple of integers $n,m,p$ with $n>2$, $m\\ge 0$, and $0<p<n-1$",
+      "id": "integer-domain",
+      "lean_fragment": "∀ n m p : ℕ, 2 < n → 0 < p → p < n - 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a\\bigl(2^m(2^n-2^p-1)\\bigr)",
+      "id": "binary-index",
+      "lean_fragment": "(kurkovA329369ConjectureFiveTerm (2 ^ m * (2 ^ n - 2 ^ p - 1)) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The term $a(q)$ counts the permutations $\\sigma$ of $\\{1,\\ldots,M\\}$ whose strict excedance set $\\{s:\\sigma(s)>s\\}$ is exactly $\\{M-r:1\\le r<M,\\ b_{r-1}=1\\}$. This count is independent of the choice of $M$. Increasing $M$ by one adds a leading zero, so the new first position is fixed and can be deleted. In particular $a(0)=1$.",
+      "id": "excedance-count",
+      "lean_fragment": "if q = 0 then 1\n  else\n    let width := q.log2 + 1\n    Nat.card {σ : Equiv.Perm (Fin (width + 1)) //\n      ∀ j : Fin (width + 1), j < σ j ↔\n        j.val < width ∧ q.testBit (width - 1 - j.val) = true}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u,v\\ge 0$, $S(u,v)$ is the Stirling number of the second kind, counting partitions of a set of size $u$ into $v$ nonempty blocks. It has $S(0,0)=1$, $S(u,0)=0$ for $u>0$, and $S(u,v)=0$ for $v>u$. For $u\\ge 0$ and $v<0$, use $S(u,v)=0$ as in the source.",
+      "id": "stirling-convention",
+      "lean_fragment": "if k < 0 then 0 else (kurkovA329369ConjectureFiveStirlingNat n k.toNat : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&= \\sum_{i=1}^{n} i!\\,i^m\\,(-1)^{n-i}\\, C_{n,p}(i)",
+      "id": "outer-equality",
+      "lean_fragment": "=\n      ∑ i ∈ Finset.Icc 1 n,\n        (i.factorial : ℚ) * (i : ℚ) ^ m * (-1 : ℚ) ^ (n - i) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(i-p+1)S(n,i)-S(n-p,i-p)",
+      "id": "coefficient-leading-terms",
+      "lean_fragment": "((i : ℚ) - (p : ℚ) + 1) * kurkovA329369ConjectureFiveStirling n (i : ℤ) -\n            kurkovA329369ConjectureFiveStirling (n - p) ((i : ℤ) - (p : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "+ \\sum_{j=0}^{p-2}\n       \\frac{(p-j-1)S(n-p,i-j)}{j!}",
+      "id": "middle-sum",
+      "lean_fragment": "+\n            ∑ j ∈ Finset.range (p - 1),\n              ((p : ℚ) - (j : ℚ) - 1) *\n                kurkovA329369ConjectureFiveStirling (n - p) ((i : ℤ) - (j : ℤ)) /\n                (j.factorial : ℚ) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left(\\sum_{k=0}^{j}(i-k)^p\\binom{j}{k}(-1)^k\\right)",
+      "id": "inner-binomial-sum",
+      "lean_fragment": "(∑ k ∈ Finset.range (j + 1),\n                  ((i : ℚ) - (k : ℚ)) ^ p * (j.choose k : ℚ) * (-1 : ℚ) ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-222e1297be64bdb880b00d09d192d827d0d22cba",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture expresses the count through factorials, powers, and Stirling numbers of the second kind. The Lean statement encodes the binary prescription and the full coefficient formula, including empty sums and negative Stirling indices.",
+      "credit": "Mikhail Kurkov posed Conjecture Five in his January 2023 contribution to the Online Encyclopedia of Integer Sequences. The entry credits Richard Ehrenborg and Einar Steingrimsson for earlier work on excedance sets.",
+      "motivation": "The binary digits of an index prescribe exactly where a permutation sends a position to a larger one. Kurkov asks for an explicit count when the odd part of the index has one missing interior bit.",
+      "statement": "Does the following identity hold for every triple of integers $n,m,p$ with $n>2$, $m\\ge 0$, and $0<p<n-1$?\n\n$$\n\\begin{aligned}\na\\bigl(2^m(2^n-2^p-1)\\bigr)\n &= \\sum_{i=1}^{n} i!\\,i^m\\,(-1)^{n-i}\\, C_{n,p}(i),\\\\\nC_{n,p}(i)\n &= (i-p+1)S(n,i)-S(n-p,i-p)\\\\\n &\\quad + \\sum_{j=0}^{p-2}\n       \\frac{(p-j-1)S(n-p,i-j)}{j!}\n       \\left(\\sum_{k=0}^{j}(i-k)^p\\binom{j}{k}(-1)^k\\right).\n\\end{aligned}\n$$",
+      "title": "One missing bit and Stirling numbers of the second kind (OEIS A329369, Conjecture 5)"
+    },
+    "zh": {
+      "contribution": "猜想用阶乘、幂和第二类 Stirling 数表达计数。Lean 陈述把二进制位的规定和完整系数公式写成一个命题，涵盖空和与负的 Stirling 下标。",
+      "credit": "Mikhail Kurkov 在二零二三年一月向整数数列在线百科全书贡献了第五猜想。条目同时记载了 Richard Ehrenborg 和 Einar Steingrimsson 对超越位置集的早期研究。",
+      "motivation": "数列通过下标的二进制位指定置换中恰好哪些位置被送到更大的位置。Kurkov 询问下标的奇数部分缺一个内部位时，能否显式给出相应的置换计数。",
+      "statement": "对所有满足 $n>2$、$m\\ge 0$、$0<p<n-1$ 的整数 $n,m,p$，下列恒等式是否成立？\n\n$$\n\\begin{aligned}\na\\bigl(2^m(2^n-2^p-1)\\bigr)\n &= \\sum_{i=1}^{n} i!\\,i^m\\,(-1)^{n-i}\\, C_{n,p}(i),\\\\\nC_{n,p}(i)\n &= (i-p+1)S(n,i)-S(n-p,i-p)\\\\\n &\\quad + \\sum_{j=0}^{p-2}\n       \\frac{(p-j-1)S(n-p,i-j)}{j!}\n       \\left(\\sum_{k=0}^{j}(i-k)^p\\binom{j}{k}(-1)^k\\right).\n\\end{aligned}\n$$",
+      "title": "缺一位的奇数掩码与第二类 Stirling 数（OEIS A329369 第 5 猜想）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-012108-27E4-KurkovA329369ConjectureFiveOneMissingBit",
+  "review_scope": {
+    "boundary_cases": "最小 n 为 3，此时 p 只能取 1。m 可为 0，p 可取 1 或 n−2。p = 1 时中间和为空。外层 i 从 1 到 n，最内层 k 包含 0 和 j。负第二下标、零项和前导零分别按题面约定处理。",
+    "correspondence": {
+      "conclusion": "对每个允许的三元组，按位构造的自然数索引处的严格超越集计数，等于带阶乘、幂和交替符号的有限和。计数嵌入有理数后，与原式中按有理数理解的商在同一数域内比较。",
+      "correspondence": "README 第 5 至 16 行列出原域和完整等式，第 25、27 行给出定义与运算约定。Target 第 6 至 25 行实现两个定义，第 29 至 40 行实现全称等式。外和用 Icc，中间和与内和用 range，负第二下标在转成自然数前判定。https://github.com/lean4human/L4H-20261215-012108-27E4-KurkovA329369ConjectureFiveOneMissingBit/blob/222e1297be64bdb880b00d09d192d827d0d22cba/README.md#L5-L27 https://github.com/lean4human/L4H-20261215-012108-27E4-KurkovA329369ConjectureFiveOneMissingBit/blob/222e1297be64bdb880b00d09d192d827d0d22cba/lean/targets/proposition/Target.lean#L6-L40",
+      "definitions": "原条目第 5、7 行按二进制位指定严格超越位置集，第 16 行给出零项初值，第 33 行规定第二类 Stirling 数的负第二下标取零。冻结题面把两层内和写进辅助系数 C，Lean 将系数展开。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L5-L7 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L16 https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L33",
+      "hypotheses": "原文变量是整数，其中 n > 2、m ≥ 0、0 < p < n−1。三者都是非负整数，故自然数全称量化与 Lean 中的三个蕴含前提覆盖原域。求和下标由各层有限集合约束。",
+      "reviewer": "site-review--efTEKaxxyJSrs2lBH05bvU0AJHg6FAQIfi8Hevc-2w",
+      "scope": "审查覆盖冻结修订 1 的题面、登记、来源署名、等式及其定义。第 32 行是使用另一数列的第 4 猜想，第 36 至 40 行是 2024 年给出的另一公式及推导。本题登记为第 33 行的开放问题，题文忠实性是本次裁决的对象。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L29-L40",
+      "source_statement": "Mikhail Kurkov 在 OEIS A329369 第 239 版 FORMULA 第 33 行提出第 5 猜想。第 29 行注明该组公式由他在 2023 年 1 月 23 日贡献。原式把下标为二的幂乘以缺一个内部位的奇数掩码的置换计数，写成含第二类 Stirling 数的有限和。https://github.com/oeis/oeisdata/blob/e04da2424e051c6a20f500f80ae1c3d04e4b181f/seq/A329/A329369.seq#L29-L33"
+    },
+    "dependencies": "Target 使用 Mathlib 的有限置换、Nat.card、Nat.log2、Nat.testBit、有理数及有限和，并在目标文件中给出第二类 Stirling 数的递推和负下标扩张。对应性依赖前导零的置换双射、第二类 Stirling 数的分块递推和有限求和端点的解释。",
+    "domains": "n、m、p 取全部满足原约束的整数。索引、置换数、阶乘和组合数用自然数，Stirling 数的第二下标允许为整数，等式和系数运算在有理数中解释。",
+    "nonvacuity": "三元组 (3,0,1) 对应 q = 5，置换计数和右端均为 3。三元组 (4,0,2) 对应 q = 11，中间和只有 j = 0，两侧也均为 3。",
+    "preparer": "site-publication-222e1297be64bdb880b00d09d192d827d0d22cba",
+    "reviewer": "site-review--efTEKaxxyJSrs2lBH05bvU0AJHg6FAQIfi8Hevc-2w",
+    "source_sha256": "c6a31ef7293f59063d82d208506a074463bbb6da6bb1936c78811dfcb3a0444f",
+    "target_digest": "ee7d72b6f71aa0004f61947ddf89484509012255b4645cc0065a75970c8b86f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "Revision 239, FORMULA, line 33. The contribution begins on line 29.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov posed Conjecture 5 in the entry dated 23 January 2023. The formula on line 33 gives explicit coefficients in terms of Stirling numbers of the second kind.",
+    "revision": "222e1297be64bdb880b00d09d192d827d0d22cba",
+    "sha256": "c6a31ef7293f59063d82d208506a074463bbb6da6bb1936c78811dfcb3a0444f"
+  },
+  "source_digest": "c6a31ef7293f59063d82d208506a074463bbb6da6bb1936c78811dfcb3a0444f",
+  "sources": {
+    "README.md": {
+      "sha256": "c6a31ef7293f59063d82d208506a074463bbb6da6bb1936c78811dfcb3a0444f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- OEIS A329369 with the shortest binary width for positive indices. -/\nnoncomputable def kurkovA329369ConjectureFiveTerm (q : ℕ) : ℕ :=\n  if q = 0 then 1\n  else\n    let width := q.log2 + 1\n    Nat.card {σ : Equiv.Perm (Fin (width + 1)) //\n      ∀ j : Fin (width + 1), j < σ j ↔\n        j.val < width ∧ q.testBit (width - 1 - j.val) = true}\n\n/-- Second-kind Stirling numbers on natural indices. -/\ndef kurkovA329369ConjectureFiveStirlingNat : ℕ → ℕ → ℕ\n  | 0, 0 => 1\n  | 0, _ + 1 => 0\n  | _ + 1, 0 => 0\n  | n + 1, k + 1 =>\n    (k + 1) * kurkovA329369ConjectureFiveStirlingNat n (k + 1) +\n      kurkovA329369ConjectureFiveStirlingNat n k\n\n/-- The second index can be negative in the printed formula. -/\ndef kurkovA329369ConjectureFiveStirling (n : ℕ) (k : ℤ) : ℚ :=\n  if k < 0 then 0 else (kurkovA329369ConjectureFiveStirlingNat n k.toNat : ℚ)\n\n/-- Mikhail Kurkov, OEIS A329369, Conjecture 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n m p : ℕ, 2 < n → 0 < p → p < n - 1 →\n    (kurkovA329369ConjectureFiveTerm (2 ^ m * (2 ^ n - 2 ^ p - 1)) : ℚ) =\n      ∑ i ∈ Finset.Icc 1 n,\n        (i.factorial : ℚ) * (i : ℚ) ^ m * (-1 : ℚ) ^ (n - i) *\n          (((i : ℚ) - (p : ℚ) + 1) * kurkovA329369ConjectureFiveStirling n (i : ℤ) -\n            kurkovA329369ConjectureFiveStirling (n - p) ((i : ℤ) - (p : ℤ)) +\n            ∑ j ∈ Finset.range (p - 1),\n              ((p : ℚ) - (j : ℚ) - 1) *\n                kurkovA329369ConjectureFiveStirling (n - p) ((i : ℤ) - (j : ℤ)) /\n                (j.factorial : ℚ) *\n                (∑ k ∈ Finset.range (j + 1),\n                  ((i : ℚ) - (k : ℚ)) ^ p * (j.choose k : ℚ) * (-1 : ℚ) ^ k))\n",
+    "state": "preparing",
+    "target_digest": "ee7d72b6f71aa0004f61947ddf89484509012255b4645cc0065a75970c8b86f6"
+  },
+  "target_id": "proposition"
+}
